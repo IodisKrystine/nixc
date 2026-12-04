@@ -14,7 +14,6 @@
   # ── Base ────────────────────────────────────────────────
   networking.hostName = "nixos";
   time.timeZone = "Asia/Ho_Chi_Minh";
-  i18n.defaultLocale = "en_US.UTF-8";
 
   # ── User ────────────────────────────────────────────────
   users.users.iodis = {
@@ -35,13 +34,13 @@
 
   # ── Packages ────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
-    dwm    # Alt+Shift+Enter = terminal, Alt+p = launcher, Alt+Shift+q = quit
+    dwm
     st
     dmenu
     git
-    netsurf.browser
+    luakit
   ];
   environment.variables.EDITOR = "nano";
 
-  system.stateVersion = "25.05";
+  system.stateVersion = "26.05";
 }

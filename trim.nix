@@ -13,10 +13,11 @@
   boot.enableContainers = false;
   services.logrotate.enable = false;
   services.udisks2.enable = false;
-  xdg.autostart.enable = false;
-  xdg.icons.enable = false;
-  xdg.mime.enable = false;
-  xdg.sounds.enable = false;
+  services.speechd.enable = false;
+  xdg.autostart.enable = lib.mkForce false;
+  xdg.icons.enable = true;
+  xdg.mime.enable = lib.mkForce false;
+  xdg.sounds.enable = lib.mkForce false;
 
   environment.stub-ld.enable = false;
   systemd.coredump.enable = false;
