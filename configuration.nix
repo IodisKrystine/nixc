@@ -1,64 +1,47 @@
-{ config, pkgs, lib, modulesPath, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   imports = [
-    ./modules/trimmed.nix
-    ./modules/stylix.nix
-    ./modules/suckless-theme.nix
     ./hardware-configuration.nix
+    ./trim.nix
   ];
 
-  # ── Boot ──
+  # ── Boot ────────────────────────────────────────────────
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
-  
-  # ── Network ──
-  networking.hostName = "nixos";
-  networking.wireless.iwd.enable = true;
-  time.timeZone = "Asia/Ho_Chi_Minh";
 
-  # ── User ──
+  # ── Base ────────────────────────────────────────────────
+  networking.hostName = "nixos";
+  time.timeZone = "Asia/Ho_Chi_Minh";
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  # ── User ────────────────────────────────────────────────
   users.users.iodis = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
-    initialPassword = "121233";
+    extraGroups = [ "wheel" "audio" "video" ];
+    initialPassword = "1";
   };
   services.getty.autologinUser = "iodis";
 
-  # ── Display ──
-  services.xserver = {
-    enable = true;
-    windowManager.dwm.enable = true;
-    displayManager.startx.enable = true;
-    displayManager.startx.generateScript = true;
-  };
+  # ── X11 ─────────────────────────────────────────────────
+  services.xserver.enable = true;
+  services.xserver.displayManager.startx.enable = true;
   services.libinput.enable = true;
+  
   hardware.graphics.enable = true;
+  fonts.packages = [ pkgs.liberation_ttf ];
+  fonts.fontconfig.defaultFonts.monospace = [ "Liberation Mono" ];
 
-  # ── Audio ──
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
-  };
-
-  # ── Packages ──
+  # ── Packages ────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
+    dwm    # Alt+Shift+Enter = terminal, Alt+p = launcher, Alt+Shift+q = quit
+    st
+    dmenu
     git
+    netsurf.browser
   ];
   environment.variables.EDITOR = "nano";
 
-  # ── Extra trimming ──
-  systemd.coredump.enable = false;
-  services.journald.extraConfig = "SystemMaxUse=100M";
-  nix.settings.auto-optimise-store = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
-  };
-
-  system.stateVersion = "26.05";
+  system.stateVersion = "25.05";
 }
