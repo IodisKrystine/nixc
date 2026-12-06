@@ -7,7 +7,6 @@
   documentation.man.enable = false;
   documentation.nixos.enable = false;
   environment.defaultPackages = [ ];
-  i18n.supportedLocales = [ "en_US.UTF-8/UTF-8" ];
   programs.command-not-found.enable = false;
   programs.less.lessopen = null;
   boot.enableContainers = false;
