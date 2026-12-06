@@ -18,7 +18,7 @@
   # ── User ────────────────────────────────────────────────
   users.users.iodis = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "audio" "video" ];
+    extraGroups = [ "wheel" ];
     initialPassword = "1";
   };
   services.getty.autologinUser = "iodis";
@@ -34,13 +34,12 @@
 
   # ── Packages ────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
-    dwm
-    st
-    dmenu
+    dwm st dmenu
+    imv mpv
+    firefox
     git
-    luakit
   ];
   environment.variables.EDITOR = "nano";
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
