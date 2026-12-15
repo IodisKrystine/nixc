@@ -11,31 +11,27 @@
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # ── Base ────────────────────────────────────────────────
+  # ── Network ─────────────────────────────────────────────
   networking.hostName = "nixos";
   time.timeZone = "Asia/Ho_Chi_Minh";
 
   # ── User ────────────────────────────────────────────────
   users.users.iodis = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "video" "audio" ];
     initialPassword = "1";
   };
   services.getty.autologinUser = "iodis";
 
   # ── X11 ─────────────────────────────────────────────────
   services.xserver.enable = true;
+  services.desktopManager.lxqt.enable = true;
   services.xserver.displayManager.startx.enable = true;
   services.libinput.enable = true;
-  
   hardware.graphics.enable = true;
-  fonts.packages = [ pkgs.liberation_ttf ];
-  fonts.fontconfig.defaultFonts.monospace = [ "Liberation Mono" ];
 
   # ── Packages ────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
-    dwm st dmenu
-    imv mpv
     firefox
     git
   ];

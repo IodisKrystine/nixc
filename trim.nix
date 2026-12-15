@@ -14,7 +14,7 @@
   services.udisks2.enable = false;
   services.speechd.enable = false;
   xdg.autostart.enable = lib.mkForce false;
-  xdg.icons.enable = true;
+  xdg.icons.enable = lib.mkForce false;
   xdg.mime.enable = lib.mkForce false;
   xdg.sounds.enable = lib.mkForce false;
 
