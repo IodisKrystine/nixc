@@ -11,7 +11,7 @@
   programs.less.lessopen = null;
   boot.enableContainers = false;
   services.logrotate.enable = false;
-  services.udisks2.enable = false;
+  services.udisks2.enable = lib.mkForce false;
   services.speechd.enable = false;
   xdg.autostart.enable = lib.mkForce false;
   xdg.icons.enable = lib.mkForce false;

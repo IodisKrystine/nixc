@@ -25,7 +25,7 @@
 
   # ── X11 ─────────────────────────────────────────────────
   services.xserver.enable = true;
-  services.desktopManager.lxqt.enable = true;
+  services.xserver.desktopManager.lxqt.enable = true;
   services.xserver.displayManager.startx.enable = true;
   services.libinput.enable = true;
   hardware.graphics.enable = true;
